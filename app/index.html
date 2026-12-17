@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Скачать игру «Кодовые слова» в App Store и Google Play / Get Codewords on the App Store and Google Play">
+  <title>Кодовые слова — скачать игру</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://codewordparty.com/app/">
+  <script>
+    (function () {
+      var appStore = 'https://apps.apple.com/app/id6842339003';
+      var googlePlay = 'https://play.google.com/store/apps/details?id=com.platton96.codewordparty';
+      var search = location.search;
+      var fromMatch = /[?&]from=([a-z0-9_-]+)/i.exec(search);
+      var from = fromMatch ? fromMatch[1] : 'app_page';
+      var googlePlayLink = googlePlay + '&referrer=' + encodeURIComponent('utm_source=' + from + '&utm_medium=link');
+      var userAgent = navigator.userAgent;
+      var isIos = /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(userAgent);
+      var shouldStay = /[?&]stay(=|&|$)/.test(search);
+
+      window.storeLinks = { appStore: appStore, googlePlay: googlePlayLink };
+
+      if (shouldStay) return;
+      if (isIos) location.replace(appStore);
+      else if (isAndroid) location.replace(googlePlayLink);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #171021;
+      --surface: rgba(255, 255, 255, 0.06);
+      --text: #f4eef7;
+      --text-muted: rgba(244, 238, 247, 0.6);
+      --accent: #e3b23c;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 20px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      margin: 20px 0 8px;
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      margin: 0 0 28px;
+    }
+
+    .stores {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .store {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 56px;
+      border-radius: 14px;
+      background: var(--text);
+      color: #171021;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .store small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.7;
+      line-height: 1.1;
+    }
+
+    .store span {
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .store svg {
+      width: 26px;
+      height: 26px;
+      flex: none;
+    }
+
+    .browser {
+      display: block;
+      margin-top: 12px;
+      min-height: 52px;
+      line-height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="">
+  <h1 data-ru="Кодовые слова" data-en="Codewords">Кодовые слова</h1>
+  <p class="tagline" data-ru="Игра на ассоциации для компании — на одном планшете, телефоне или телевизоре" data-en="A party word game for one shared tablet, phone or TV">Игра на ассоциации для компании — на одном планшете, телефоне или телевизоре</p>
+
+  <div class="stores">
+    <a class="store" id="app-store" href="https://apps.apple.com/app/id6842339003">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.3-3.55zM14.18 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.58-2.57 1.32-.56.65-1.06 1.7-.93 2.7.98.08 1.98-.5 2.59-1.24z"/></svg>
+      <span><small data-ru="Загрузите в" data-en="Download on the">Загрузите в</small>App Store</span>
+    </a>
+    <a class="store" id="google-play" href="https://play.google.com/store/apps/details?id=com.platton96.codewordparty">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.35-.2-.6-.6-.6-1.1V3.4c0-.5.25-.9.6-1.1z"/><path fill="#fbbc04" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.8 2.2c.9.5.9 1.8 0 2.3l-3.8 2.3z"/><path fill="#4285f4" d="M16.8 15.4 13.4 12l-9.8 9.7c.35.2.8.2 1.2 0l12-6.3z"/><path fill="#ea4335" d="M16.8 8.6 4.8 2.3c-.4-.2-.85-.2-1.2 0L13.4 12l3.4-3.4z"/></svg>
+      <span><small data-ru="Доступно в" data-en="Get it on">Доступно в</small>Google Play</span>
+    </a>
+  </div>
+
+  <a class="browser" href="/codewords/" data-ru="Играть в браузере" data-en="Play in the browser">Играть в браузере</a>
+
+  <footer>
+    <a href="/privacy/" data-ru="Политика конфиденциальности" data-en="Privacy policy">Политика конфиденциальности</a>
+  </footer>
+</main>
+<script>
+  (function () {
+    var isRussian = /^(ru|be|uk|kk)/i.test(navigator.language || 'ru');
+    var language = isRussian ? 'ru' : 'en';
+    document.documentElement.lang = language;
+    if (!isRussian) document.title = 'Codewords — get the game';
+    var elements = document.querySelectorAll('[data-' + language + ']');
+    for (var i = 0; i < elements.length; i++) {
+      var element = elements[i];
+      var text = element.getAttribute('data-' + language);
+      if (element.children.length === 0) element.textContent = text;
+    }
+    if (window.storeLinks) {
+      document.getElementById('app-store').href = window.storeLinks.appStore;
+      document.getElementById('google-play').href = window.storeLinks.googlePlay;
+    }
+  })();
+</script>
+</body>
+</html>

@@ -28,82 +28,92 @@
     })();
   </script>
   <style>
-    :root {
-      color-scheme: dark;
-      --background: #171021;
-      --surface: rgba(255, 255, 255, 0.06);
-      --text: #f4eef7;
-      --text-muted: rgba(244, 238, 247, 0.6);
-      --accent: #e3b23c;
-      --border: rgba(255, 255, 255, 0.12);
+    @font-face {
+      font-family: Unbounded;
+      font-weight: 700;
+      font-display: swap;
+      src: url(unbounded.woff2) format("woff2");
     }
 
     html {
       height: 100%;
+      background: #4b57dc;
     }
 
     body {
       margin: 0;
       min-height: 100%;
-      background: var(--background);
-      color: var(--text);
-      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(150deg, #1f7ae8 0%, #6a45dc 50%, #dd3f63 100%);
+      color: #ffffff;
+      font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow-x: hidden;
     }
 
     main {
+      position: relative;
       width: 100%;
-      max-width: 420px;
-      padding: 32px 20px;
+      max-width: 460px;
+      padding: 84px 20px 32px;
       box-sizing: border-box;
       text-align: center;
     }
 
+    h1, .tv strong, .tv b {
+      font-family: Unbounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+    }
+
     .icon {
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
+      width: 104px;
+      height: 104px;
+      border-radius: 26px;
+      box-shadow: 0 0 0 4px #ffffff, 0 14px 32px rgba(23, 16, 33, 0.35);
     }
 
     h1 {
-      font-size: 28px;
+      font-size: 32px;
       line-height: 1.2;
-      margin: 20px 0 8px;
+      margin: 24px 0 10px;
     }
 
     .tagline {
-      color: var(--text-muted);
-      margin: 0 0 28px;
+      margin: 0 0 24px;
     }
 
-    .stores {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .festive {
+      display: none;
+      margin: 0 0 20px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: #ffd36b;
+      color: #171021;
+      font-size: 15px;
+      font-weight: 600;
     }
 
-    .store {
+    .holiday .festive {
+      display: inline-block;
+    }
+
+    .store, .browser {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      min-height: 56px;
-      border-radius: 14px;
-      background: var(--text);
-      color: #171021;
+      min-height: 60px;
+      margin-top: 12px;
+      border-radius: 16px;
       text-decoration: none;
       font-weight: 600;
       font-size: 18px;
     }
 
-    .store small {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      opacity: 0.7;
-      line-height: 1.1;
+    .store {
+      background: #ffffff;
+      color: #171021;
+      box-shadow: 0 6px 18px rgba(23, 16, 33, 0.2);
     }
 
     .store span {
@@ -111,82 +121,206 @@
       line-height: 1.15;
     }
 
+    .store small {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.75;
+      line-height: 1.1;
+    }
+
     .store svg {
       width: 26px;
       height: 26px;
+      margin-right: 12px;
       flex: none;
     }
 
     .browser {
-      display: block;
-      margin-top: 12px;
-      min-height: 52px;
-      line-height: 52px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
+      border: 2px solid #ffffff;
+      box-sizing: border-box;
+      color: #ffffff;
     }
 
     .tv {
       display: block;
-      margin-top: 24px;
-      padding: 20px 16px;
-      border-radius: 18px;
-      border: 2px solid var(--accent);
-      background: rgba(227, 178, 60, 0.12);
-      color: var(--text);
+      margin-top: 28px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #ffffff;
+      color: #171021;
       text-decoration: none;
+      box-shadow: 0 18px 44px rgba(23, 16, 33, 0.35);
     }
 
-    .tv svg {
+    .tv img {
       display: block;
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 8px;
-      color: var(--accent);
+      width: 100%;
+      height: auto;
+    }
+
+    .tv div {
+      padding: 20px 16px 24px;
     }
 
     .tv strong {
       display: block;
-      font-size: 20px;
-      line-height: 1.25;
+      font-size: 22px;
+      line-height: 1.3;
     }
 
     .tv span {
       display: block;
-      margin-top: 6px;
-      font-size: 15px;
+      margin: 8px 0 16px;
+      font-size: 16px;
       line-height: 1.4;
-      color: var(--text-muted);
+      color: #54495f;
     }
 
     .tv b {
-      display: block;
-      margin-top: 12px;
-      font-size: 24px;
-      line-height: 1.2;
-      color: var(--accent);
+      display: inline-block;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #ffd36b;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    a:focus-visible {
+      outline: 4px solid #ffd36b;
+      outline-offset: 3px;
     }
 
     footer {
       margin-top: 28px;
-      font-size: 13px;
-      color: var(--text-muted);
+      font-size: 14px;
     }
 
     footer a {
-      color: var(--text-muted);
+      color: #ffffff;
+    }
+
+    .garland {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1970px;
+      height: 64px;
+      margin-left: -985px;
+    }
+
+    .holiday .garland {
+      display: block;
+    }
+
+    .bulb {
+      animation: glow 2.4s ease-in-out infinite;
+    }
+
+    .bulb:nth-child(even) {
+      animation-delay: -1.2s;
+    }
+
+    .decor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .snow i {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: fall linear infinite;
+    }
+
+    @keyframes glow {
+      50% { opacity: 0.45; }
+    }
+
+    @keyframes fall {
+      to { transform: translate(40px, 105vh); }
+    }
+
+    @media (min-width: 960px) {
+      main {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1160px;
+        padding: 88px 32px 32px;
+      }
+
+      .get {
+        width: 380px;
+      }
+
+      .tv {
+        width: 660px;
+        margin-top: 0;
+      }
+
+      .tv strong {
+        font-size: 28px;
+      }
+
+      .tv b {
+        font-size: 26px;
+      }
+
+      footer {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 960px) and (max-width: 1159px) {
+      .get {
+        width: 340px;
+      }
+
+      .tv {
+        width: 520px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulb {
+        animation: none;
+      }
+
+      .snow {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
+<div class="snow" id="snow"></div>
+<div class="decor"><svg class="garland" id="garland" viewBox="0 0 1970 64" aria-hidden="true"></svg></div>
 <main>
+  <div class="get">
   <img class="icon" src="icon.png" alt="">
   <h1 data-ru="Кодовые слова" data-en="Codewords">Кодовые слова</h1>
   <p class="tagline" data-ru="Игра на ассоциации для компании — на одном планшете, телефоне или телевизоре" data-en="A party word game for one shared tablet, phone or TV">Игра на ассоциации для компании — на одном планшете, телефоне или телевизоре</p>
+
+  <p class="festive" data-ru="🎄 Для новогодней компании" data-en="🎄 Great for New Year’s parties">🎄 Для новогодней компании</p>
 
   <div class="stores">
     <a class="store" id="app-store" href="https://apps.apple.com/app/id6842339003">
@@ -201,11 +335,15 @@
 
   <a class="browser" href="/codewords/" data-ru="Играть в браузере" data-en="Play in the browser">Играть в браузере</a>
 
+  </div>
+
   <a class="tv" href="/tv/">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    <img src="tv.jpg" width="1280" height="720" alt="">
+    <div>
     <strong data-ru="Играйте на телевизоре" data-en="Play on your TV">Играйте на телевизоре</strong>
     <span data-ru="Без установки: откройте браузер на телевизоре и введите адрес" data-en="Nothing to install: open the browser on your TV and enter">Без установки: откройте браузер на телевизоре и введите адрес</span>
     <b>codewordparty.com/tv</b>
+    </div>
   </a>
 
   <footer>
@@ -223,6 +361,32 @@
       var element = elements[i];
       var text = element.getAttribute('data-' + language);
       if (element.children.length === 0) element.textContent = text;
+    }
+    var today = new Date();
+    var isHoliday = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 14);
+    if (isHoliday) {
+      document.documentElement.className = 'holiday';
+      var colors = ['#ff6b5e', '#ffd36b', '#6fe0ff', '#7bd89a'];
+      var wire = 'M0 6';
+      var bulbs = '';
+      for (var pin = 0; pin < 10; pin++) {
+        var left = pin * 197;
+        wire += 'Q' + (left + 98.5) + ' 56 ' + (left + 197) + ' 6';
+        for (var step = 0; step < 4; step++) {
+          var progress = (step + 0.5) / 4;
+          var x = left + 197 * progress;
+          var y = 6 + 100 * progress * (1 - progress);
+          bulbs += '<g class="bulb" fill="' + colors[step] + '"><circle cx="' + x + '" cy="' + (y + 12) + '" r="15" opacity="0.3"/><ellipse cx="' + x + '" cy="' + (y + 12) + '" rx="7" ry="10"/></g>';
+        }
+      }
+      document.getElementById('garland').innerHTML = '<path d="' + wire + '" fill="none" stroke="#1c5a38" stroke-width="3"/><g>' + bulbs + '</g>';
+      var flakes = '';
+      for (var flake = 0; flake < 36; flake++) {
+        var size = 4 + flake % 4 * 2;
+        var duration = 9 + flake % 7 * 2;
+        flakes += '<i style="left:' + (flake * 37 % 100) + '%;width:' + size + 'px;height:' + size + 'px;opacity:' + (0.4 + flake % 3 * 0.2) + ';animation-duration:' + duration + 's;animation-delay:-' + (flake * 53 % 170) / 10 + 's"></i>';
+      }
+      document.getElementById('snow').innerHTML = flakes;
     }
     if (window.storeLinks) {
       document.getElementById('app-store').href = window.storeLinks.appStore;

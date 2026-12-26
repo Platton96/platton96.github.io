@@ -38,12 +38,13 @@
       --border: rgba(255, 255, 255, 0.12);
     }
 
-    html, body {
+    html {
       height: 100%;
     }
 
     body {
       margin: 0;
+      min-height: 100%;
       background: var(--background);
       color: var(--text);
       font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -129,6 +130,47 @@
       font-weight: 600;
     }
 
+    .tv {
+      display: block;
+      margin-top: 24px;
+      padding: 20px 16px;
+      border-radius: 18px;
+      border: 2px solid var(--accent);
+      background: rgba(227, 178, 60, 0.12);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .tv svg {
+      display: block;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 8px;
+      color: var(--accent);
+    }
+
+    .tv strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .tv span {
+      display: block;
+      margin-top: 6px;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+
+    .tv b {
+      display: block;
+      margin-top: 12px;
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--accent);
+    }
+
     footer {
       margin-top: 28px;
       font-size: 13px;
@@ -158,6 +200,13 @@
   </div>
 
   <a class="browser" href="/codewords/" data-ru="Играть в браузере" data-en="Play in the browser">Играть в браузере</a>
+
+  <a class="tv" href="/tv/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    <strong data-ru="Играйте на телевизоре" data-en="Play on your TV">Играйте на телевизоре</strong>
+    <span data-ru="Без установки: откройте браузер на телевизоре и введите адрес" data-en="Nothing to install: open the browser on your TV and enter">Без установки: откройте браузер на телевизоре и введите адрес</span>
+    <b>codewordparty.com/tv</b>
+  </a>
 
   <footer>
     <a href="/privacy/" data-ru="Политика конфиденциальности" data-en="Privacy policy">Политика конфиденциальности</a>
